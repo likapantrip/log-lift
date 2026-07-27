@@ -4,6 +4,54 @@ LogLift（ログリフト）
 ## アプリ概要
 目標設定を行い、日々の学習ログを蓄積。AIがデータ分析し、Keepを重視したKPT法(KeepとTryのみを表示し、Problemは表示しない)で目標ごとに週次レポートを作成する。
 
+## 環境構築
+### 前提条件
+- Pythonをインストールしていること
+- Node.jsをインストールしていること
+- PostgreSQLをインストールしていること
+
+### バックエンド
+1. 下記コードを順に実行する
+	```bash
+	cd backend
+	python3 -m venv venv
+	source venv/bin/activate
+	pip install -r requirements.txt
+	cp .env.example .env
+	```
+1. envファイルを更新する
+
+### DB作成
+1. PostgreSQLを開く
+	```bash
+	psql
+	```
+1. adminユーザーを作成する
+	```sql
+	CREATE USER admin WITH PASSWORD 'your_password';
+	```
+1. loglift_dbを追加する
+	```sql
+	CREATE DATABASE loglift_db OWNER admin;
+	```
+1. PostgreSQLを閉じる
+	```sql
+	\q
+	```
+1. マイグレーションを実行する
+	```bash
+	cd backend
+	source venv/bin/activate
+	alembic upgrade head
+	```
+
+### フロントエンド
+1. 下記コードを順に実行する
+	```bash
+	cd frontend
+	npm i
+	```
+
 ## ペルソナ
 学んでいるが、成長を実感できずに不安になる人
 
