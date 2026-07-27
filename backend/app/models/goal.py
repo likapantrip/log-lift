@@ -1,4 +1,5 @@
 from datetime import date, datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     BigInteger,
@@ -11,11 +12,13 @@ from sqlalchemy import (
     Text,
     func,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
 from app.enums import GoalStatus
 
+if TYPE_CHECKING:
+    from app.models.learning_log import LearningLog
 
 class Goal(Base):
     __tablename__ = "goals"
@@ -83,4 +86,8 @@ class Goal(Base):
         DateTime(timezone=True),
         server_default=func.now(),
         nullable=False,
+    )
+
+    learning_logs: Mapped[list["LearningLog"]] = relationship(
+        back_populates="goal",
     )
