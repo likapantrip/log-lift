@@ -14,7 +14,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
-from app.enums.goal_status import GoalStatus
+from app.enums import GoalStatus
 
 
 class Goal(Base):
