@@ -6,9 +6,9 @@ LogLift（ログリフト）
 
 ## 環境構築
 ### 前提条件
-- Pythonをインストールしていること
-- Node.jsをインストールしていること
-- PostgreSQLをインストールしていること
+- Python 3.13以上
+- Node.js 20以上
+- PostgreSQL 14以上
 
 ### バックエンド
 1. 下記コードを順に実行する
@@ -19,14 +19,14 @@ LogLift（ログリフト）
 	pip install -r requirements.txt
 	cp .env.example .env
 	```
-1. envファイルを更新する
+1. `.env` ファイルを編集し、DB接続情報を設定する
 
 ### DB作成
 1. PostgreSQLを開く
 	```bash
 	psql
 	```
-1. adminユーザーを作成する
+1. 必要に応じてadminユーザーを作成する
 	```sql
 	CREATE USER admin WITH PASSWORD 'your_password';
 	```
@@ -49,8 +49,31 @@ LogLift（ログリフト）
 1. 下記コードを順に実行する
 	```bash
 	cd frontend
-	npm i
+	npm install
 	```
+
+## アプリ起動方法
+1. バックエンドを起動する
+	```bash
+	cd backend
+	source venv/bin/activate
+	uvicorn app.main:app --reload --port 8000
+	```
+1. フロントエンドを起動する
+	```bash
+	cd frontend
+	npm run dev
+	```
+1. ブラウザにアクセスする
+	- Frontend: http://localhost:3000
+	- Swagger: http://localhost:8000/docs
+
+## 技術スタック
+- Frontend：Next.js
+- Backend：FastAPI
+- Database：PostgreSQL
+- ORM：SQLAlchemy
+- Migration：Alembic
 
 ## ペルソナ
 学んでいるが、成長を実感できずに不安になる人
