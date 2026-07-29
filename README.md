@@ -75,6 +75,62 @@ LogLift（ログリフト）
 - ORM：SQLAlchemy
 - Migration：Alembic
 
+## フォルダ構成
+```
+log-lift/
+├─ backend/
+│   ├─ .env
+│   ├─ .env.example
+│   ├─ alembic/
+│   │   ├─ env.py
+│   │   ├─ README
+│   │   ├─ script.py.mako
+│   │   └─ versions/
+│   ├─ alembic.ini
+│   ├─ app/
+│   │   ├─ api/
+│   │   │   ├─ goals.py
+│   │   │   └─ learning_logs.py
+│   │   ├─ db.py
+│   │   ├─ enums/
+│   │   │   └─ goal_status.py
+│   │   ├─ main.py
+│   │   ├─ models/
+│   │   │   ├─ goal.py
+│   │   │   └─ learning_log.py
+│   │   ├─ schemas/
+│   │   │   ├─ goal.py
+│   │   │   └─ learning_log.py
+│   │   └─ __init__.py
+│   └─ requirements.txt
+├─ frontend/
+│   ├─ .env.local
+│   ├─ .gitignore
+│   ├─ eslint.config.mjs
+│   ├─ next-env.d.ts
+│   ├─ next.config.ts
+│   ├─ app/
+│   │   ├─ favicon.ico
+│   │   ├─ globals.css
+│   │   ├─ goals/
+│   │   │   └─ [id]/
+│   │   │       └─ page.tsx
+│   │   ├─ layout.tsx
+│   │   └─ page.tsx
+│   ├─ components/
+│   │   ├─ DateCard.tsx
+│   │   ├─ Footer.tsx
+│   │   ├─ Header.tsx
+│   │   ├─ MessageCard.tsx
+│   │   └─ StatisticsCard.tsx
+│   ├─ features/
+│   │   ├─ goal/
+│   │   └─ learning-log/
+│   ├─ public/
+│   └─ styles/
+└─ README.md
+```
+
 ## ペルソナ
 学んでいるが、成長を実感できずに不安になる人
 
